@@ -8,6 +8,7 @@ const myMap = L.map('map', {
 });
 
 const nurulfikriMarker = L.marker(nurulFikriCoor)
+nurulfikriMarker.bindTooltip("STT Terpadu Nurulfikri")
 nurulfikriMarker.addTo(myMap)
 
 let tempMarker = null
@@ -23,7 +24,47 @@ myMap.on('click', (event) => {
 
 const rasterTileURL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-const baseTile = L.tileLayer(rasterTileURL, { foo: 'bar', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+const baseTile = L.tileLayer(rasterTileURL, {
+    foo: 'bar', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+
+    scrollWheelZoom: false,
+}).addTo(myMap);
+
+let form = document.getElementById('locationForm')
+
+form.addEventListener('submit', function (event) {
+    let name = document.getElementById('name').value.trim();
+    let type = document.getElementById('type').value;
+    let lat = parseFloat(document.getElementById('lat').value)
+    let lng = parseFloat(document.getElementById('lng').value)
+
+    if (!name) {
+        alert('Nama harus diisi')
+        return;
+    }
+
+    if (isNaN(lat) || isNaN(lng)) {
+        alert('Latitude dan Longitude harus berupa angka.');
+        return;
+    }
+
+    var newLocation = {
+        name: name,
+        type: type,
+        lat: lat,
+        lng: lng
+    };
     
-      scrollWheelZoom: false,
- }).addTo(myMap);
+    // Simpan ke array (simulasi penyimpanan data)
+    locations.push(newLocation);
+
+    // Tambahkan ke peta
+    addMarker(newLocation);
+
+    // Reset form
+    form.reset();
+
+    alert('Lokasi berhasil ditambahkan ke peta.');
+
+
+})

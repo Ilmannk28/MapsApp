@@ -12,7 +12,38 @@
 </head>
 
 <body>
+
     <main class="main">
+        <h2>Tambah Lokasi Baru</h2>
+        <form id="locationForm" class="locationForm">
+            <label>
+                Nama Lokasi:
+                <input type="text" id="name" required />
+            </label>
+
+            <label>
+                Jenis Fasilitas:
+                <select id="type">
+                    <option value="kantin">Kantin</option>
+                    <option value="masjid">Masjid</option>
+                    <option value="atm">ATM</option>
+                    <option value="fotokopi">Fotokopi</option>
+                </select>
+            </label>
+
+            <label>
+                Latitude:
+                <input type="number" id="lat" step="0.000001" required />
+            </label>
+
+            <label>
+                Longitude:
+                <input type="number" id="lng" step="0.000001" required />
+            </label>
+
+            <button type="submit">Tambahkan ke Peta</button>
+        </form>
+
         <!-- <h1 class="title">Ini adalah Map</h1> -->
         <div class="container-content">
             <div id="map" class="map"></div>
